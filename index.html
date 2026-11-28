@@ -19,6 +19,7 @@
       </a>
       <nav class="main-nav" aria-label="Main navigation">
         <a href="#discover">Discover</a>
+        <a href="#products">Product library</a>
         <a href="#concierge">Beauty concierge</a>
       </nav>
       <a class="header-cta" href="#concierge">
@@ -26,6 +27,15 @@
         <span>Ask our beauty expert</span>
         <span aria-hidden="true">↗</span>
       </a>
+      <button
+        type="button"
+        id="directionToggle"
+        class="direction-toggle"
+        aria-label="Switch to right-to-left layout"
+        aria-pressed="false"
+      >
+        RTL
+      </button>
     </header>
 
     <main>
@@ -37,7 +47,7 @@
             Meet your personal beauty concierge. Find your next favorite and
             build a routine that feels like you.
           </p>
-          <a class="text-link" href="#concierge">
+          <a class="text-link" href="#products">
             FIND YOUR MATCH <span aria-hidden="true">↓</span>
           </a>
         </div>
@@ -94,6 +104,59 @@
             <span class="category-arrow" aria-hidden="true">↗</span>
             <span class="category-note">Find your signature</span>
           </button>
+        </div>
+      </section>
+
+      <section class="catalog-section" id="products" aria-labelledby="catalog-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">THE L'ORÉAL BEAUTY EDIT</p>
+            <h2 id="catalog-title">Build a routine that feels like you.</h2>
+          </div>
+          <p>Explore the portfolio and choose the products you want to use.</p>
+        </div>
+        <div class="catalog-toolbar">
+          <label class="catalog-control">
+            <span class="visually-hidden">Filter products by category</span>
+            <select id="categoryFilter" aria-label="Filter products by category">
+              <option value="all">All categories</option>
+            </select>
+          </label>
+          <label class="catalog-control catalog-search">
+            <span class="visually-hidden">Search products by name, brand, or keyword</span>
+            <input
+              id="productSearch"
+              type="search"
+              placeholder="Search by product, brand, or keyword..."
+              autocomplete="off"
+              dir="auto"
+            />
+          </label>
+          <p id="productCount" class="product-count" aria-live="polite">Loading products...</p>
+        </div>
+        <div class="routine-builder">
+          <div id="productsContainer" class="products-grid" aria-live="polite" aria-label="Product catalog"></div>
+          <aside class="selected-products" aria-labelledby="selected-title">
+            <div class="selected-heading">
+              <div>
+                <p class="eyebrow">YOUR EDIT</p>
+                <h3 id="selected-title">Selected products</h3>
+              </div>
+              <span id="selectedCount" class="selected-count">0</span>
+            </div>
+            <p class="selected-help">Choose products from the catalog to shape your routine.</p>
+            <p id="selectionNotice" class="selection-note" aria-live="polite"></p>
+            <div id="selectedProductsList" class="selected-list">
+              <p class="selected-empty">Your edit is waiting to happen.</p>
+            </div>
+            <button type="button" id="clearSelections" class="clear-selections" disabled>
+              Clear all selections
+            </button>
+            <button type="button" id="generateRoutine" class="generate-btn" disabled>
+              Build my routine <span aria-hidden="true">↗</span>
+            </button>
+            <p class="selection-limit">Choose up to 5 products.</p>
+          </aside>
         </div>
       </section>
 
@@ -155,6 +218,7 @@
                 maxlength="1200"
                 placeholder="Tell me what you're looking for..."
                 autocomplete="off"
+                dir="auto"
                 required
               />
               <button type="submit" id="sendBtn" aria-label="Send message">
